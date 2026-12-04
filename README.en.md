@@ -8,7 +8,7 @@ If Codex repeatedly shows `Reconnecting… 1/5` at startup or when sending a mes
 
 ## Use the app
 
-1. Download `Codex-Proxy-Patch-Windows-x64.exe` from [Releases](https://github.com/Aoobex/codex-proxy-patch/releases/latest) and double-click it. The unsigned portable app requires neither Python nor administrator privileges.
+1. Download `Codex-Proxy-Patch-Windows-x64.zip` from [Releases](https://github.com/Aoobex/codex-proxy-patch/releases/latest), extract the entire folder, and double-click `Codex-Proxy-Patch.exe` inside it. The unsigned portable app requires neither Python nor administrator privileges.
 2. Start your proxy. The app reads the fixed local HTTP proxy from Windows or accepts a manual address such as `127.0.0.1:7890`. If you use a PAC script or SOCKS, enter the local HTTP or mixed port supplied by your proxy app.
 3. Select **Install patch**, fully quit Codex, then relaunch it and check whether the retries have stopped. If the app displays **Existing patch detected**, choose **Adopt existing patch** to manage the three settings previously added by the linked guide.
 4. To undo the change, select **Uninstall patch** and restart Codex.
@@ -30,7 +30,7 @@ Build the portable app with 64-bit Python.
 
 ```powershell
 python -m pip install pyinstaller==6.19.0
-python -m PyInstaller --noconfirm --clean --onefile --windowed --name Codex-Proxy-Patch-Windows-x64 main.py
+python -m PyInstaller --noconfirm --clean --onedir --windowed --name Codex-Proxy-Patch main.py
 ```
 
-The executable is placed in `dist`. This independent utility takes its configuration approach from the [Zhihu guide](https://zhuanlan.zhihu.com/p/2081342474635821624) and its visual cues from Apple’s [Liquid Glass](https://developer.apple.com/documentation/TechnologyOverviews/liquid-glass).
+The output folder is `dist/Codex-Proxy-Patch`. This independent utility takes its configuration approach from the [Zhihu guide](https://zhuanlan.zhihu.com/p/2081342474635821624) and its visual cues from Apple’s [Liquid Glass](https://developer.apple.com/documentation/TechnologyOverviews/liquid-glass).
