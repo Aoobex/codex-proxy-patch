@@ -78,7 +78,7 @@ class PatchTests(unittest.TestCase):
 
     def test_uses_custom_codex_home(self):
         with mock.dict("patch.os.environ", {"CODEX_HOME": str(self.path.parent)}):
-            self.assertEqual(patch.home_path(), self.path)
+            self.assertEqual(patch.home_path(), self.path.resolve())
 
     def test_only_local_http_ports_are_allowed(self):
         for address in ("remote.example:1234", "http://name:pass@localhost:7890", "localhost:65536",
