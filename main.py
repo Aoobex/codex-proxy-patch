@@ -3,6 +3,7 @@
 import ctypes
 import locale
 import os
+from pathlib import Path
 import tkinter as tk
 
 import patch
@@ -11,6 +12,8 @@ import patch
 WIDTH, HEIGHT = 592, 620
 INK, MUTED, BLUE = "#132440", "#50647e", "#0758d9"
 CARD, PAGE = "#f7faff", "#eaf2ff"
+ASSETS = Path(__file__).resolve().parent / "assets"
+APP_ID = "Aoobex.CodexProxyPatch"
 
 COPY = {
     "headline": ("Codex 代理补丁", "Codex Proxy Patch"),
@@ -188,10 +191,8 @@ class App:
             rounded(c, x, y + 5, w, h, 27, fill="#dce8fa")
             rounded(c, x, y, w, h, 27, fill=CARD, outline="white", width=2)
         rounded(c, 42, 339, 508, 50, 17, fill="#edf4ff", outline="#dbe7fa", width=1)
-        rounded(c, 31, 32, 58, 58, 17, fill="#1367ef", outline="#ffffff", width=2)
-        c.create_arc(41, 46, 76, 72, start=168, extent=205, style="arc", outline="white", width=3)
-        c.create_arc(44, 52, 79, 78, start=-12, extent=205, style="arc", outline="#b9dcff", width=3)
-        c.create_oval(56, 57, 64, 65, fill="white", outline="")
+        self.brand_icon = tk.PhotoImage(file=ASSETS / "codex-proxy.png")
+        c.create_image(28, 29, image=self.brand_icon, anchor="nw")
 
     def label(self, x, y, text, size, color=INK, bold=False, width=None):
         self.canvas.create_text(x, y, text=text, fill=color, anchor="nw", width=width or 0,
@@ -292,7 +293,11 @@ class App:
 
 def main():
     ctypes.windll.shcore.SetProcessDpiAwareness(1)
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(ctypes.c_wchar_p(APP_ID))
     root = tk.Tk()
+    icon_file = str(ASSETS / "codex-proxy.ico")
+    root.iconbitmap(icon_file)
+    root.iconbitmap(default=icon_file)
     root.resizable(False, False)
     App(root)
     root.mainloop()

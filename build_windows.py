@@ -41,7 +41,8 @@ def main():
     if sys.platform != "win32" or platform.machine().lower() not in ("amd64", "x86_64"):
         raise SystemExit("Use Windows x64 and an x64 Python installation.")
     subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onedir",
-                    "--windowed", "--name", NAME, *bundled_tcl_tk_args(), "main.py"],
+                    "--windowed", "--name", NAME, "--icon", "assets/codex-proxy.ico",
+                    "--add-data", "assets:assets", *bundled_tcl_tk_args(), "main.py"],
                    cwd=ROOT, check=True)
     archive = shutil.make_archive(str(ROOT / "dist" / f"{NAME}-Windows-x64"), "zip", ROOT / "dist", NAME)
     print(archive)
