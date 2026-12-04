@@ -1,0 +1,7 @@
+__pycache__/
+build/
+dist/
+*.spec
+.env
+.codex-proxy-patch-*
+.codex-proxy-patch.lock
