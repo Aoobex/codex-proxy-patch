@@ -30,7 +30,7 @@ python -m unittest -v
 
 ```powershell
 python -m pip install pyinstaller==6.19.0
-python -m PyInstaller --noconfirm --clean --onedir --windowed --name Codex-Proxy-Patch main.py
+python build_windows.py
 ```
 
-产物位于 `dist/Codex-Proxy-Patch`。这是独立工具。配置灵感来自[知乎教程](https://zhuanlan.zhihu.com/p/2081342474635821624)，界面参考了 Apple 的 [Liquid Glass](https://developer.apple.com/documentation/TechnologyOverviews/liquid-glass) 材质和交互。
+程序和 ZIP 发布包均位于 `dist`。这是独立工具。配置灵感来自[知乎教程](https://zhuanlan.zhihu.com/p/2081342474635821624)，界面参考了 Apple 的 [Liquid Glass](https://developer.apple.com/documentation/TechnologyOverviews/liquid-glass) 材质和交互。

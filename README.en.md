@@ -30,7 +30,7 @@ Build the portable app with 64-bit Python.
 
 ```powershell
 python -m pip install pyinstaller==6.19.0
-python -m PyInstaller --noconfirm --clean --onedir --windowed --name Codex-Proxy-Patch main.py
+python build_windows.py
 ```
 
-The output folder is `dist/Codex-Proxy-Patch`. This independent utility takes its configuration approach from the [Zhihu guide](https://zhuanlan.zhihu.com/p/2081342474635821624) and its visual cues from Apple’s [Liquid Glass](https://developer.apple.com/documentation/TechnologyOverviews/liquid-glass).
+The app and ZIP archive are placed in `dist`. This independent utility takes its configuration approach from the [Zhihu guide](https://zhuanlan.zhihu.com/p/2081342474635821624) and its visual cues from Apple’s [Liquid Glass](https://developer.apple.com/documentation/TechnologyOverviews/liquid-glass).
